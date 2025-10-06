@@ -102,7 +102,11 @@ export interface CaseStudyData {
     title: string;
     description: string;
     link?: string;
+    location?: string;
     image: {
+      data: StrapiMedia | null;
+    };
+    logo?: {
       data: StrapiMedia | null;
     };
     order: number;

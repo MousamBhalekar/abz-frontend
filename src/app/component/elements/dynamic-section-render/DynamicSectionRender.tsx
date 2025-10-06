@@ -15,18 +15,18 @@ const DynamicSectionRender: React.FC<DynamicSectionRenderProps> = ({ sections })
     const { __component } = section;
 
     switch (__component) {
-      case 'hero.default':
+      case 'shared.hero-section':
         return (
           <HeroBanner
             key={section.id}
             title={section.title || 'Default Title'}
             description={section.description || 'Default Description'}
-            imageSrc={section.backgroundImage?.data?.attributes?.url || '/assets/bannerImage.png'}
-            btnText={section.buttonText || 'Contact Us'}
+            imageSrc={section.bannerImage?.data?.attributes?.url || '/assets/bannerImage.png'}
+            btnText={section.btnTitle || 'Contact Us'}
           />
         );
 
-      case 'content.logo-section':
+      case 'shared.trusted-partners':
         return (
           <LogoListSection
             key={section.id}
@@ -35,12 +35,12 @@ const DynamicSectionRender: React.FC<DynamicSectionRenderProps> = ({ sections })
           />
         );
 
-      case 'content.capabilities-section':
+      case 'home-components.our-capablitites':
         return (
           <OurCapabilities
             key={section.id}
             title={section.title || 'Our Capabilities'}
-            items={section.items || []}
+            items={section.Capablities || []}
             desc={section.description || ''}
             rightContent={
               section.image?.data?.attributes?.url ? (
@@ -55,11 +55,12 @@ const DynamicSectionRender: React.FC<DynamicSectionRenderProps> = ({ sections })
           />
         );
 
-      case 'content.case-studies-section':
+      case 'home-components.case-studies-section':
         return (
           <OurCaseStudy
             key={section.id}
             title={section.title || 'Our Case Studies'}
+            caseStudies={section.caseStudies?.data || []}
           />
         );
 

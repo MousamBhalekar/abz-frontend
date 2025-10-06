@@ -18,28 +18,20 @@ export async function generateMetadata(): Promise<Metadata> {
     const pageData: any | null = await getPageBySlug('home');
     
     if (pageData?.seo) {
+      console.log('pageData.seo', pageData);
       const seo = pageData.seo;
       return {
-        title: seo.metaTitle || 'Artificial Beingz | AI & ML Solutions',
-        description: seo.metaDescription || 'Providing AI & ML Solutions by feeding high quality language & vision inputs',
+        title: seo.title || 'Artificial Beingz | AI & ML Solutions',
+        description: seo.description || 'Providing AI & ML Solutions by feeding high quality language & vision inputs',
         keywords: seo.keywords || 'AI, ML, Machine Learning, Artificial Intelligence, Data Science',
         openGraph: {
-          title: seo.metaTitle || 'Artificial Beingz | AI & ML Solutions',
-          description: seo.metaDescription || 'Providing AI & ML Solutions by feeding high quality language & vision inputs',
-          images: seo.metaImage?.data ? [
-            {
-              url: getStrapiMediaURL(seo.metaImage.data.url),
-              width: seo.metaImage.data.width,
-              height: seo.metaImage.data.height,
-              alt: seo.metaImage.data.alternativeText || 'Artificial Beingz',
-            }
-          ] : [],
+          title: seo.title || 'Artificial Beingz | AI & ML Solutions',
+          description: seo.description || 'Providing AI & ML Solutions by feeding high quality language & vision inputs',
         },
         twitter: {
           card: 'summary_large_image',
-          title: seo.metaTitle || 'Artificial Beingz | AI & ML Solutions',
-          description: seo.metaDescription || 'Providing AI & ML Solutions by feeding high quality language & vision inputs',
-          images: seo.metaImage?.data ? [getStrapiMediaURL(seo.metaImage.data.url)] : [],
+          title: seo.title || 'Artificial Beingz | AI & ML Solutions',
+          description: seo.description || 'Providing AI & ML Solutions by feeding high quality language & vision inputs',
         },
       };
     }
